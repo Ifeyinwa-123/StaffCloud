@@ -25,12 +25,14 @@ $(TARGET): $(OBJS)
 
 
 coverage: $(TARGET)
+	@echo "== Generating gcov reports =="
+	gcov *.gcda
+
+run: $(TARGET)
 	@for f in $(INPUTS); do \
 	  echo "== Running with $$f =="; \
 	  ./$(TARGET) $$f || exit 1; \
 	done
-	@echo "== Generating gcov reports =="
-	gcov $(SRCS)
 
 clean:
 	rm -f $(TARGET) $(OBJS) *.gcno *.gcda *.gcov

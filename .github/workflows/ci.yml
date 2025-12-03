@@ -16,7 +16,7 @@ jobs:
 
       - name: Build StaffCloud with coverage
         run: |
-          gcc -Wall -Wextra -std=c11 --coverage -o staffcloud *.c
+          make
 
       - name: Run test suite
         run: |
@@ -24,18 +24,22 @@ jobs:
           ./test.sh > test_results.txt
 
       - name: Generate gcov coverage reports
+
         run: |
-          gcov *.c > gcov_report.txt
+          gcov *.gcda > gcov_report.txt
 
       - name: Upload artifacts (binary + coverage)
+
         uses: actions/upload-artifact@v4
         with:
           name: staffcloud-coverage
           path: |
             staffcloud
             *.gcov
+
             gcov_report.txt
             test_results.txt
+
 
 
 

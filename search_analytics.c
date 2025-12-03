@@ -8,16 +8,18 @@
 *within an Organization. It includes functions to find employees by ID, name, 
 department, or salary range, and a helper to perform case-insensitive string matching.
 
+<<<<<<< HEAD
 */
 
 /*stringContains Function
 *case-insensitive substring check
 *Returns 1 (true) if substr appears inside str ignoring case, otherwise returns 0.
 */
+=======
+>>>>>>> origin/main
 static int stringContains(const char *str, const char *substr) {
     if (str == NULL || substr == NULL) return 0;
 
-    // Make lowercase copies
     char strLower[128];
     char substrLower[128];
 
@@ -34,6 +36,7 @@ static int stringContains(const char *str, const char *substr) {
 
     return strstr(strLower, substrLower) != NULL;
 }
+<<<<<<< HEAD
 
 /*findEmployeeById function
 *Find an employee by ID in an Organization
@@ -41,20 +44,26 @@ static int stringContains(const char *str, const char *substr) {
 *employee has that ID or the organization/list is invalid.
 */
 Employee *findEmployeeById(Organization *org, int id) {
+=======
+Employee* findEmployeeById(const Organization *org, int id) {
+>>>>>>> origin/main
     if (!org || !org->list) return NULL;
 
     for (int i = 0; i < org->count; i++) {
-        Employee *e = &org->list[i];
-        if (e->id == id) {
-            return e;
+        if (org->list[i].id == id) {
+            return &org->list[i];
         }
     }
     return NULL;
 }
+<<<<<<< HEAD
 /*displayEmployee function
 *Print a single employee's info
 *Returns nothing (void). It just prints the employee’s information to stdout.
 */
+=======
+
+>>>>>>> origin/main
 void displayEmployee(const Employee *emp) {
     if (emp == NULL) {
         printf("No employee found.\n");
@@ -94,11 +103,15 @@ void searchEmployeesByName(const Organization *org, const char *name) {
         printf("No employees with name containing '%s' were found.\n", name);
     }
 }
+<<<<<<< HEAD
 /*searchEmployeesByDepartment
 *Search by department
 *Returns nothing. It prints all employees whose department field contains the given 
 *substring, or a “not found” message.
 */
+=======
+
+>>>>>>> origin/main
 void searchEmployeesByDepartment(const Organization *org, const char *department) {
     if (!org || !org->list) {
         printf("Organization is empty.\n");
@@ -117,9 +130,10 @@ void searchEmployeesByDepartment(const Organization *org, const char *department
     }
 
     if (found == 0) {
-        printf("No employees found in department '%s'.\n", department);
+        printf("No employees found in the department '%s'.\n", department);
     }
 }
+<<<<<<< HEAD
 /*searchEmployeesBySalaryRange
 *Search by salary range (salary is float in your loader code)
 *Returns nothing. It prints all employees whose salary is between minSalary and maxSalary 
@@ -128,6 +142,10 @@ void searchEmployeesByDepartment(const Organization *org, const char *department
 Search by salary range (salary is float in your loader code)
 void searchEmployeesBySalaryRange(const Organization *org,
                                   float minSalary, float maxSalary) {
+=======
+
+void searchEmployeesBySalaryRange(const Organization *org, float minSalary, float maxSalary) {
+>>>>>>> origin/main
     if (!org || !org->list) {
         printf("Organization is empty.\n");
         return;
@@ -150,22 +168,25 @@ void searchEmployeesBySalaryRange(const Organization *org,
     }
 }
 
+<<<<<<< HEAD
 /*findHighestAndLowestSalary Function
 *Find and display the lowest and highest paid employees
 *Returns nothing. It finds and prints the lowest-paid and highest-paid employees in the organization, 
 *or prints that the organization is empty.
 */
+=======
+>>>>>>> origin/main
 void findHighestAndLowestSalary(const Organization *org) {
     if (!org || !org->list || org->count == 0) {
         printf("Organization is empty.\n");
         return;
     }
 
-    //assumes the first employee is both min and max
+
     const Employee *minEmp = &org->list[0];
     const Employee *maxEmp = &org->list[0];
 
-    
+
     for (int i = 1; i < org->count; i++) {
         const Employee *e = &org->list[i];
 
